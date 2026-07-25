@@ -4,24 +4,31 @@
 
 它的產出停在「切角 brief」：不會代寫完整腳本、不決定內容形式，也不安排發布。
 
-## 一鍵安裝
+## 預設 project 安裝
+
+在原專案目錄執行；這會安裝給目前專案使用，不會更新或移除其他專案與 global 副本。
 
 ```bash
 npx skills add Jaycheng1103/content-kitchen-angle-shifter --skill content-angle-shifter --full-depth
+npx skills update --project content-angle-shifter
+npx skills remove content-angle-shifter --yes
 ```
 
 安裝完成後，提供選題、受眾、內容目標與可用真實素材／來源，再說「用 content-angle-shifter 幫我展開七種切角」。
 
-## 更新、移除與手動 GitHub 匯入
+## Global 安裝
 
-全域安裝的 skill 可供所有專案使用；更新或移除全域副本可直接執行：
+若要讓所有專案共用同一份 skill，請使用 global 範圍。這是另一份副本，不會和 project 副本互相同步。
 
 ```bash
-npx skills update content-angle-shifter
-npx skills remove content-angle-shifter
+npx skills add Jaycheng1103/content-kitchen-angle-shifter --skill content-angle-shifter --full-depth --global
+npx skills update --global content-angle-shifter
+npx skills remove --global content-angle-shifter --yes
 ```
 
-若你先前把 skill 安裝到特定專案的 skills 目錄（例如 `.agents/skills/`），那是獨立的專案副本：請在該專案內更新或移除它。不要假設更新／移除全域副本會同步影響專案副本，反之亦然。更新後，切到該副本的 repo 根目錄重新執行 `./tests/validate_repo.sh`。不要把自己的訪談、客戶資料或素材放進這個 repo。
+更新任一範圍後，切到該副本的 repo 根目錄重新執行 `./tests/validate_repo.sh`。不要把自己的訪談、客戶資料或素材放進這個 repo。
+
+## 手動 GitHub 匯入
 
 無法一鍵安裝時，從 GitHub 下載或 clone `Jaycheng1103/content-kitchen-angle-shifter`，保留 `SKILL.md`、`references/`、`evals/`、`tests/` 與 `LICENSE.md` 的完整結構，將整個 repo 匯入你的 skills 目錄。手動匯入後，從 repo 根目錄執行 `./tests/validate_repo.sh`。
 
