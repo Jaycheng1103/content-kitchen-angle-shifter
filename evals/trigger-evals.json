@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "skill_name": "content-angle-shifter",
+  "cases": [
+    { "prompt": "同一個選題幫我換七種內容切角", "should_trigger": true },
+    { "prompt": "這題可不可以用痛點、教學、觀察各寫一個 brief", "should_trigger": true },
+    { "prompt": "幫我把這個主題展開成七張切角卡", "should_trigger": true },
+    { "prompt": "內容切角怎麼選，才知道哪一個適合我的受眾？", "should_trigger": true },
+    { "prompt": "我想把這個選題改成殘酷真相，但不要太嗆", "should_trigger": true },
+    { "prompt": "同一個觀點，請分別做成痛點與價值角度", "should_trigger": true },
+    { "prompt": "我有真實故事，幫我判斷適不適合用親身經驗切入", "should_trigger": true },
+    { "prompt": "給我一到三個最適合的內容角度和理由", "should_trigger": true },
+    { "prompt": "我的題目要先走教學還是清單？", "should_trigger": true },
+    { "prompt": "把這個主題拆成痛點、價值、觀察、清單四種 brief", "should_trigger": true },
+    { "prompt": "幫我寫一支三分鐘 Reels 逐字稿", "should_trigger": false },
+    { "prompt": "替我排下週的內容日曆", "should_trigger": false },
+    { "prompt": "請把這篇英文文章完整翻成繁中", "should_trigger": false },
+    { "prompt": "幫我找十個熱門 AI 工具新聞", "should_trigger": false },
+    { "prompt": "我需要一封課程銷售信", "should_trigger": false },
+    { "prompt": "這張 IG 圖卡要怎麼設計？", "should_trigger": false },
+    { "prompt": "幫我剪掉影片前面三十秒", "should_trigger": false },
+    { "prompt": "把這些逐字稿整理成完整長文", "should_trigger": false },
+    { "prompt": "我忘記密碼，怎麼重設帳號？", "should_trigger": false },
+    { "prompt": "幫我建立 Notion 客戶資料庫", "should_trigger": false }
+  ]
+}
