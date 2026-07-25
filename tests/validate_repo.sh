@@ -41,6 +41,13 @@ try:
     if kind == "functional":
         if len(cases) != 3:
             raise ValueError("must contain exactly 3 functional cases")
+        expected_ids = [
+            "seven-cards-with-evidence",
+            "source-gated-claims",
+            "personal-story-allowed",
+        ]
+        if [case.get("id") for case in cases] != expected_ids:
+            raise ValueError("functional case ids must match the required three-case suite")
         for i, case in enumerate(cases, 1):
             if not isinstance(case.get("id"), str) or not case["id"].strip():
                 raise ValueError(f"functional case {i} needs id")
@@ -49,6 +56,18 @@ try:
             expected = case.get("expectations")
             if not isinstance(expected, list) or not expected or not all(isinstance(x, str) and x.strip() for x in expected):
                 raise ValueError(f"functional case {i} needs non-empty string expectations")
+        all_expectations = "\n".join(item for case in cases for item in case["expectations"])
+        required_expectations = [
+            "七張固定切角卡",
+            "親身經驗卡因沒有第一人稱素材而標示缺口",
+            "不虛構個人故事",
+            "殘酷真相卡不做人身攻擊",
+            "不保證流量",
+            "不寫成完整腳本",
+        ]
+        missing = [item for item in required_expectations if item not in all_expectations]
+        if missing:
+            raise ValueError("functional expectations missing required safety semantics: " + ", ".join(missing))
     else:
         if len(cases) != 20:
             raise ValueError("must contain exactly 20 trigger cases")
@@ -62,8 +81,8 @@ except (OSError, json.JSONDecodeError, KeyError, ValueError) as exc:
     raise SystemExit(1)
 PY
 }
-check_json "$ROOT/evals/evals.json" functional
-check_json "$ROOT/evals/trigger-evals.json" trigger
+check_json "${EVALS_FILE:-$ROOT/evals/evals.json}" functional
+check_json "${TRIGGER_EVALS_FILE:-$ROOT/evals/trigger-evals.json}" trigger
 
 # The bracket forms avoid matching this validator's own detection rules.
 secret_pattern='github[_]pat_|xox[b]-|AI[z]a|rk[_]live_|sk[_]live_'

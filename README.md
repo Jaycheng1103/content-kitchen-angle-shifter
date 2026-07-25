@@ -14,7 +14,14 @@ npx skills add Jaycheng1103/content-kitchen-angle-shifter --skill content-angle-
 
 ## 更新、移除與手動 GitHub 匯入
 
-更新時重新執行上方安裝指令，依工具提示覆蓋 skill 檔案；不要把自己的訪談、客戶資料或素材放進這個 repo。移除時使用安裝工具的移除功能，或刪除安裝位置中的 `content-angle-shifter` 資料夾；先確認該資料夾不是你存放原始素材的位置。
+全域安裝的 skill 可供所有專案使用；更新或移除全域副本可直接執行：
+
+```bash
+npx skills update content-angle-shifter
+npx skills remove content-angle-shifter
+```
+
+若你先前把 skill 安裝到特定專案的 skills 目錄（例如 `.agents/skills/`），那是獨立的專案副本：請在該專案內更新或移除它。不要假設更新／移除全域副本會同步影響專案副本，反之亦然。更新後，切到該副本的 repo 根目錄重新執行 `./tests/validate_repo.sh`。不要把自己的訪談、客戶資料或素材放進這個 repo。
 
 無法一鍵安裝時，從 GitHub 下載或 clone `Jaycheng1103/content-kitchen-angle-shifter`，保留 `SKILL.md`、`references/`、`evals/`、`tests/` 與 `LICENSE.md` 的完整結構，將整個 repo 匯入你的 skills 目錄。手動匯入後，從 repo 根目錄執行 `./tests/validate_repo.sh`。
 
